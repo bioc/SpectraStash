@@ -45,4 +45,10 @@ test_that("alabaster stash for MsBackendMetaboLights works", {
     expect_error(readMsObject(MsBackendMetaboLights(), AlabasterParam(d)),
                  "Invalid")
     unlink(d, recursive = TRUE)
+
+    ## MsBackendMetaboLights not present
+    with_mocked_bindings(
+        ".is_ms_backend_metabo_lights_installed" = function(x) FALSE,
+        code = expect_error(readMsBackendMetaboLights(), "Required package")
+    )
 })
