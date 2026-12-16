@@ -104,6 +104,10 @@ test_that("readMsObject,MsBackendOfflineSql,PlainTextParam works", {
     expect_error(readMsObject(MsBackendOfflineSql(), p),
                  "ms_backend_spectra_ids.txt")
     ## ms_backend_dbinfo.txt missing
+    file.remove(file.path(d, "ms_backend_dbinfo.txt"))
+    expect_error(readMsObject(MsBackendOfflineSql(), p),
+                 "ms_backend_dbinfo.txt")
+
     unlink(d, recursive = TRUE)
 })
 

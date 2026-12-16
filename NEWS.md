@@ -1,3 +1,9 @@
+# *SpectraStash* 1.1
+
+## Changes in version 1.1.1
+
+- Complete unit test coverage.
+
 # *SpectraStash* 0.97
 
 ## Changes in version 0.99.7
